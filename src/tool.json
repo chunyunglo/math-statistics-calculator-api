@@ -1,0 +1,38 @@
+{
+  "name": "math-statistics-calculator-api",
+  "description": "Exact arithmetic and statistics for AI agents and apps. Evaluate math expressions safely and get count, sum, mean, median, mode, variance and standard deviation for a list of numbers, so your LLM stops guessing the numbers.",
+  "pricing": {
+    "event": "calculation",
+    "title": "Calculation run",
+    "usd": 0.002
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "expressions": {
+        "title": "Math expressions",
+        "type": "array",
+        "description": "Math expressions to evaluate, one per item. Supports + - * / // % ** and parentheses, constants pi, e and tau, and functions sqrt, sin, cos, tan, asin, acos, atan, log, log10, log2, exp, floor, ceil, abs, round, min, max, sum, factorial, gcd, radians, degrees, mean, median, stdev, variance. Use ** for powers (^ is not supported)."
+      },
+      "numbers": {
+        "title": "Numbers for statistics",
+        "type": "array",
+        "description": "A list of numbers to summarise (up to 100000 values)."
+      },
+      "statistics": {
+        "title": "Statistics to compute",
+        "type": "array",
+        "description": "Optional subset of: count, sum, mean, median, mode, min, max, range, variance, stdev, pvariance, pstdev. Leave empty to get all of them. variance and stdev are sample statistics, pvariance and pstdev are population statistics."
+      },
+      "decimals": {
+        "title": "Decimal places",
+        "type": "integer",
+        "default": 10,
+        "minimum": 0,
+        "maximum": 15,
+        "description": "Decimal places used to round non-integer results (0-15). Rounding hides floating point noise such as 0.30000000000000004."
+      }
+    },
+    "required": []
+  }
+}
