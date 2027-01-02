@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "type": {
+        "description": "type",
+        "example": "expression"
+      },
+      "expression": {
+        "description": "expression",
+        "example": "2+3*4"
+      },
+      "result": {
+        "description": "result",
+        "example": 14
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "type",
+          "expression",
+          "result"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "type": {
+            "label": "type"
+          },
+          "expression": {
+            "label": "expression"
+          },
+          "result": {
+            "label": "result"
+          }
+        }
+      }
+    }
+  }
+}

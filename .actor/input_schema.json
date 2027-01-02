@@ -1,0 +1,48 @@
+{
+  "title": "Math & Statistics Calculator API for AI Agents",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "expressions": {
+      "title": "Math expressions",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Math expressions to evaluate, one per item. Supports + - * / // % ** and parentheses, constants pi, e and tau, and functions sqrt, sin, cos, tan, asin, acos, atan, log, log10, log2, exp, floor, ceil, abs, round, min, max, sum, factorial, gcd, radians, degrees, mean, median, stdev, variance. Use ** for powers (^ is not supported).",
+      "prefill": [
+        "(12.5 * 4) + sqrt(144)"
+      ]
+    },
+    "numbers": {
+      "title": "Numbers for statistics",
+      "type": "array",
+      "editor": "json",
+      "description": "A list of numbers to summarise (up to 100000 values).",
+      "prefill": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    "statistics": {
+      "title": "Statistics to compute",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional subset of: count, sum, mean, median, mode, min, max, range, variance, stdev, pvariance, pstdev. Leave empty to get all of them. variance and stdev are sample statistics, pvariance and pstdev are population statistics."
+    },
+    "decimals": {
+      "title": "Decimal places",
+      "type": "integer",
+      "editor": "number",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 15,
+      "description": "Decimal places used to round non-integer results (0-15). Rounding hides floating point noise such as 0.30000000000000004."
+    }
+  },
+  "required": []
+}
